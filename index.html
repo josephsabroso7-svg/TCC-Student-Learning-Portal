@@ -1,0 +1,803 @@
+
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>TCC Student Learning Portal</title>
+
+    <style>
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            background: #e8f1f8;
+        }
+
+        /* BROWSER */
+        .browser {
+            width: 95%;
+            margin: 20px auto;
+            background: white;
+            border: 3px solid #003366;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        /* BROWSER TOP */
+        .browser-top {
+            background: #003366;
+            padding: 10px;
+        }
+
+        .circle {
+            display: inline-block;
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            margin-right: 6px;
+            background: white;
+        }
+
+        .address {
+            display: inline-block;
+            margin-left: 30px;
+            padding: 7px 20px;
+            width: 60%;
+            background: white;
+            border: 1px solid #777;
+            border-radius: 15px;
+            color: #003366;
+        }
+
+        /* HEADER */
+        header {
+            text-align: center;
+            padding: 25px;
+            border-bottom: 3px solid #f4b400;
+            background: linear-gradient(135deg, #003366, #0066a1);
+            color: white;
+        }
+
+        /* LOGO */
+        .logo {
+            width: 110px;
+            height: 110px;
+            object-fit: contain;
+            background: white;
+            border-radius: 50%;
+            padding: 5px;
+            margin-bottom: 10px;
+        }
+
+        header h1 {
+            margin: 5px;
+            font-size: 32px;
+        }
+
+        header p {
+            font-size: 17px;
+        }
+
+        /* NAVIGATION */
+        nav {
+            display: flex;
+            background: #f4b400;
+            border-bottom: 2px solid #003366;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        nav a {
+            flex: 1;
+            text-align: center;
+            padding: 15px;
+            color: #003366;
+            text-decoration: none;
+            border-right: 1px solid #c28b00;
+            font-weight: bold;
+        }
+
+
+        /* ACTIVE NAVIGATION LINK */
+        nav a.active {
+            background: #003366;
+            color: white;
+        }
+
+        nav a:hover {
+            background: #003366;
+            color: white;
+        }
+
+        /* MAIN */
+        main {
+            display: flex;
+            padding: 15px;
+            gap: 20px;
+        }
+
+        .main-content {
+            width: 70%;
+        }
+
+        /* SECTIONS */
+        section {
+            border: 2px solid #0066a1;
+            padding: 15px;
+            margin-bottom: 15px;
+            scroll-margin-top: 70px;
+            background: #ffffff;
+            border-radius: 8px;
+        }
+
+        section h2 {
+            color: #003366;
+        }
+
+        article {
+            border: 2px solid #f4b400;
+            padding: 12px;
+            margin-top: 15px;
+            background: #f7fbff;
+            border-radius: 8px;
+        }
+
+        article h2 {
+            color: #0066a1;
+        }
+
+        /* TABLE */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+
+        th,
+        td {
+            border: 1px solid #777;
+            padding: 10px;
+            text-align: center;
+        }
+
+        th {
+            background: #003366;
+            color: white;
+        }
+
+        tr:nth-child(even) {
+            background: #eaf4fb;
+        }
+
+        tr:hover {
+            background: #fff1bd;
+        }
+
+        /* ASIDE */
+        aside {
+            width: 30%;
+            border: 2px solid #f4b400;
+            padding: 15px;
+            background: #fffdf3;
+            border-radius: 8px;
+        }
+
+        aside h2 {
+            color: #003366;
+        }
+
+        aside li {
+            margin-bottom: 15px;
+        }
+
+        /* FORM */
+        .form-box {
+            border: 2px solid #0066a1;
+            padding: 15px;
+            margin: 0 15px 15px 15px;
+            scroll-margin-top: 70px;
+            background: white;
+            border-radius: 8px;
+        }
+
+        input {
+            padding: 10px;
+            width: 55%;
+            border: 2px solid #0066a1;
+            border-radius: 5px;
+        }
+
+        button {
+            padding: 10px 20px;
+            font-weight: bold;
+            cursor: pointer;
+            background: #003366;
+            color: white;
+            border: none;
+            border-radius: 5px;
+        }
+
+        button:hover {
+            background: #f4b400;
+            color: #003366;
+        }
+
+        /* IFRAME */
+        .iframe-box {
+            border: 2px solid #0066a1;
+            margin: 0 15px 15px 15px;
+            padding: 15px;
+            scroll-margin-top: 70px;
+            background: white;
+            border-radius: 8px;
+        }
+
+        iframe {
+            width: 100%;
+            height: 300px;
+            border: 2px solid #003366;
+            border-radius: 5px;
+        }
+
+        /* BACK TO TOP */
+        .back-top {
+            display: block;
+            width: 120px;
+            margin: 20px auto;
+            padding: 10px;
+            text-align: center;
+            background: #003366;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: bold;
+        }
+
+        .back-top:hover {
+            background: #f4b400;
+            color: #003366;
+        }
+
+        /* FOOTER */
+        footer {
+            border-top: 3px solid #f4b400;
+            background: #003366;
+            color: white;
+            text-align: center;
+            padding: 15px;
+        }
+
+
+        /* LOGIN DASHBOARD */
+        .login-page {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #003366, #0066a1);
+            padding: 20px;
+            box-sizing: border-box;
+        }
+
+        .login-card {
+            width: 380px;
+            max-width: 100%;
+            background: white;
+            padding: 35px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            text-align: center;
+            box-sizing: border-box;
+        }
+
+        .login-logo img {
+            width: 105px;
+            height: 105px;
+            object-fit: contain;
+        }
+
+        .login-card h1 {
+            color: #003366;
+            margin: 10px 0 4px;
+            font-size: 24px;
+        }
+
+        .login-card h2 {
+            color: #0066a1;
+            margin: 5px 0;
+        }
+
+        .login-card form {
+            text-align: left;
+            margin-top: 25px;
+        }
+
+        .login-card label {
+            display: block;
+            margin: 12px 0 5px;
+            font-weight: bold;
+            color: #003366;
+        }
+
+        .login-card input {
+            width: 100%;
+            box-sizing: border-box;
+            padding: 12px;
+            border: 2px solid #0066a1;
+            border-radius: 6px;
+            font-size: 16px;
+        }
+
+        .login-card button {
+            width: 100%;
+            margin-top: 20px;
+            padding: 12px;
+            font-size: 16px;
+        }
+
+
+        /* REGISTER DASHBOARD */
+        .register-link { display:block; margin-top:14px; color:#003366; font-weight:bold; text-decoration:none; cursor:pointer; }
+        .register-link:hover { color:#f4b400; }
+        .back-login { display:block; margin-top:14px; color:#0066a1; font-weight:bold; text-decoration:none; cursor:pointer; }
+        .register-success { color:#2e7d32; text-align:center; font-weight:bold; min-height:20px; }
+
+        .login-error {
+            color: #c62828;
+            text-align: center;
+            font-weight: bold;
+            min-height: 20px;
+        }
+
+        /* RESPONSIVE */
+        @media screen and (max-width: 800px) {
+
+            nav {
+                flex-direction: column;
+            }
+
+            main {
+                flex-direction: column;
+            }
+
+            .main-content,
+            aside {
+                width: auto;
+            }
+
+            .address {
+                width: 50%;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body id="top">
+
+<!-- LOGIN DASHBOARD -->
+<div id="loginPage" class="login-page">
+    <div class="login-card">
+        <div class="login-logo">
+           <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTQOtNwEjJAzB1ZgIDJhMdHB6uOYb9iWbXAwsIs_h8aPztPY4n1d6LErOk&amp;s=10" jsaction="" class="sFlh5c FyHeAf uT7N3d" style="max-width: 200px; width: 200px; height: 200px; margin: 50px;" alt="Talisay City College - Campus Ministry Office | Talisay" jsname="kn3ccd">
+        </div>
+        <h1>TALISAY CITY COLLEGE</h1>
+        <h2>STUDENT LOGIN</h2>
+        <p>Sign in to access the Student Learning Portal</p>
+        <form id="loginForm">
+            <label for="username">User:</label>
+            <input id="username" type="text" autocomplete="username" required>
+            <label for="password">Password:</label>
+            <input id="password" type="password" autocomplete="current-password" required>
+            <button type="submit">LOG IN</button>
+            <p id="loginError" class="login-error"></p>
+            <a class="register-link" id="showRegister">Create an Account / Register</a>
+        </form>
+    </div>
+</div>
+
+
+<!-- REGISTER DASHBOARD -->
+<div id="registerPage" class="login-page" style="display:none;">
+    <div class="login-card">
+        <div class="login-logo">
+	<img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTQOtNwEjJAzB1ZgIDJhMdHB6uOYb9iWbXAwsIs_h8aPztPY4n1d6LErOk&amp;s=10" jsaction="" class="sFlh5c FyHeAf uT7N3d" style="max-width: 200px; width: 200px; height: 200px; margin: 0px;" alt="Talisay City College - Campus Ministry Office | Talisay" jsname="kn3ccd">	
+       	</div>
+	<h1>TALISAY CITY COLLEGE</h1>
+        <h2>CREATE ACCOUNT</h2>
+        <form id="registerForm">
+            <label for="registerUsername">User:</label>
+            <input id="registerUsername" type="text" required>
+            <label for="registerPassword">Password:</label>
+            <input id="registerPassword" type="password" required>
+            <label for="registerConfirm">Confirm Password:</label>
+            <input id="registerConfirm" type="password" required>
+            <button type="submit">REGISTER</button>
+            <p id="registerMessage" class="register-success"></p>
+            <a class="back-login" id="backToLogin">← Back to Login</a>
+        </form>
+    </div>
+</div>
+
+<div id="portalPage" style="display:none;">
+<div class="browser">
+
+
+    <!-- BROWSER TOP -->
+
+    <div class="browser-top">
+
+        <span class="circle"></span>
+        <span class="circle"></span>
+        <span class="circle"></span>
+
+        <span class="address">
+            https://TCCstudentlearningportal.com
+        </span>
+
+    </div>
+
+
+    <!-- HEADER -->
+
+    <header id="home">
+
+        <!-- TCC LOGO -->
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTQOtNwEjJAzB1ZgIDJhMdHB6uOYb9iWbXAwsIs_h8aPztPY4n1d6LErOk&amp;s=10" jsaction="" class="sFlh5c FyHeAf uT7N3d" style="max-width: 200px; width: 200px; height: 200px; margin: 0px;" alt="Talisay City College - Campus Ministry Office | Talisay" jsname="kn3ccd">	
+        
+	<h1>
+            TALISAY CITY COLLEGE
+        </h1>
+
+        <h2>
+            STUDENT LEARNING PORTAL
+        </h2>
+
+        <p>
+            Welcome to Talisay City College Student Learning Portal
+        </p>
+
+    </header>
+
+
+    <!-- NAVIGATION -->
+
+    <nav>
+
+        <a href="#home">HOME</a>
+
+        <a href="#courses">COURSES</a>
+
+        <a href="#schedule">SCHEDULE</a>
+
+        <a href="#media">MEDIA</a>
+
+        <a href="#contact">CONTACT</a>
+
+    </nav>
+
+
+    <!-- MAIN -->
+
+    <main>
+
+        <div class="main-content">
+
+
+            <!-- COURSES -->
+
+            <section id="courses">
+
+                <h2>
+                    Featured Courses
+                </h2>
+
+                <p>
+                    Explore Talisay City College courses
+                    and learning opportunities.
+                </p>
+
+
+                <!-- ARTICLE -->
+
+                <article>
+
+                    <h2>
+                        Course Information
+                    </h2>
+
+                    <p>
+                        Check the schedule of our popular
+                        courses for this month.
+                    </p>
+
+
+                    <!-- COURSE TABLE -->
+
+                    <table>
+
+                        <tr>
+                            <th>Course</th>
+                            <th>Day</th>
+                            <th>Time</th>
+                            <th>Instructor</th>
+                        </tr>
+
+                        <tr>
+                            <td>HTML Basics</td>
+                            <td>Monday</td>
+                            <td>9:30 AM - 12:00 PM</td>
+                            <td>Mr. Canillas</td>
+                        </tr>
+
+                        <tr>
+                            <td>Networking</td>
+                            <td>Wednesday</td>
+                            <td>7:00 AM - 9:30 AM</td>
+                            <td>Mr. Mancio</td>
+                        </tr>
+
+                        <tr>
+                            <td>JavaScript</td>
+                            <td>Friday</td>
+                            <td>1:00 PM - 2:30 PM</td>
+                            <td>Mrs. Rosinto</td>
+                        </tr>
+
+                    </table>
+
+                </article>
+
+            </section>
+
+
+            <!-- SCHEDULE -->
+
+            <section id="schedule">
+
+                <h2>
+                    CLASS SCHEDULE
+                </h2>
+
+                <p>
+                    View the weekly schedule of classes
+                    and activities.
+                </p>
+
+                <table>
+
+                    <tr>
+                        <th>Day</th>
+                        <th>Activity</th>
+                        <th>Time</th>
+                    </tr>
+
+                    <tr>
+                        <td>Monday</td>
+                        <td>HTML Basics</td>
+                        <td>9:30 AM - 12:00 PM</td>
+                    </tr>
+
+                    <tr>
+                        <td>Wednesday</td>
+                        <td>Networking</td>
+                        <td>7:00 AM - 9:30 AM</td>
+                    </tr>
+
+                    <tr>
+                        <td>Friday</td>
+                        <td>JavaScript</td>
+                        <td>1:00 PM - 2:30 PM</td>
+                    </tr>
+
+                </table>
+
+            </section>
+
+        </div>
+
+
+        <!-- ASIDE -->
+
+        <aside>
+
+            <h2>
+                ANNOUNCEMENTS
+            </h2>
+
+            <ul>
+
+                <li>New Schedule Release</li>
+
+                <li>Enrollment is now open.</li>
+
+                <li>Student & Teachers Schedule</li>
+
+                <li>Feel Free To Go Around The Places</li>
+		
+		<li>Ari Namo Libre na Nindot Pa Unsay Pay Dugayan
+		Enroll Na And Become One Of Talisalites</li>
+
+            </ul>
+
+        </aside>
+
+    </main>
+
+
+    <!-- CONTACT / SEARCH -->
+
+    <div class="form-box" id="contact">
+
+        <h2>
+            CONTACT / SEARCH
+        </h2>
+
+        <strong>
+            Search Courses:
+        </strong>
+
+        <br><br>
+
+        <input
+            type="text"
+            placeholder="Type course name here..."
+        >
+
+        <button type="submit">
+            SEARCH
+        </button>
+
+        <p>
+            For inquiries, students may use this
+            search box to find available courses.
+        </p>
+
+    </div>
+
+
+    <!-- MEDIA -->
+
+    <div class="iframe-box" id="media">
+
+        <h2 style="text-align:center;">
+            Talisay City College Media
+        </h2>
+
+        <p style="text-align:center;">
+            Embedded media and announcements
+        </p>
+
+        <iframe
+            allowfullscreen
+            src="https://www.youtube.com/embed/BT4WzyT2g8k"
+            title="TCC Media">
+        </iframe>
+
+    </div>
+
+
+    <!-- BACK TO TOP -->
+
+    <a href="#top" class="back-top">
+        ↑ BACK TO TOP
+    </a>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <p>
+            © 2026 TCC Student Learning Portal |
+            All Rights Reserved
+        </p>
+
+        <p>
+            Contact Us | Privacy Policy | Terms of Use
+        </p>
+
+    </footer>
+
+
+</div>
+
+
+    <script>
+        // Highlight the navigation item that was clicked.
+        const navLinks = document.querySelectorAll("nav a");
+
+        navLinks.forEach(link => {
+            link.addEventListener("click", function () {
+                navLinks.forEach(item => item.classList.remove("active"));
+                this.classList.add("active");
+            });
+        });
+    </script>
+
+
+    <script>
+        const DEMO_USER = "123";
+        const DEMO_PASSWORD = "123";
+        const loginPage = document.getElementById("loginPage");
+        const registerPage = document.getElementById("registerPage");
+        const portalPage = document.getElementById("portalPage");
+        const loginForm = document.getElementById("loginForm");
+        const loginError = document.getElementById("loginError");
+        const registerForm = document.getElementById("registerForm");
+        const registerMessage = document.getElementById("registerMessage");
+
+        function getRegisteredUsers() {
+            return JSON.parse(localStorage.getItem("tccRegisteredUsers") || "[]");
+        }
+
+        document.getElementById("showRegister").addEventListener("click", function() {
+            loginPage.style.display = "none";
+            registerPage.style.display = "flex";
+            registerMessage.textContent = "";
+        });
+
+        document.getElementById("backToLogin").addEventListener("click", function() {
+            registerPage.style.display = "none";
+            loginPage.style.display = "flex";
+            loginError.textContent = "";
+        });
+
+        registerForm.addEventListener("submit", function(event) {
+            event.preventDefault();
+            const user = document.getElementById("registerUsername").value.trim();
+            const password = document.getElementById("registerPassword").value;
+            const confirm = document.getElementById("registerConfirm").value;
+            const users = getRegisteredUsers();
+            if (user === DEMO_USER || users.some(a => a.user === user)) {
+                registerMessage.className = "login-error";
+                registerMessage.textContent = "That user is already registered.";
+                return;
+            }
+            if (password !== confirm) {
+                registerMessage.className = "login-error";
+                registerMessage.textContent = "Passwords do not match.";
+                return;
+            }
+            users.push({user:user, password:password});
+            localStorage.setItem("tccRegisteredUsers", JSON.stringify(users));
+            registerMessage.className = "register-success";
+            registerMessage.textContent = "Registration successful! Returning to login...";
+            registerForm.reset();
+            setTimeout(function() {
+                registerPage.style.display = "none";
+                loginPage.style.display = "flex";
+                loginError.textContent = "";
+            }, 1200);
+        });
+
+        loginForm.addEventListener("submit", function(event) {
+            event.preventDefault();
+            const user = document.getElementById("username").value.trim();
+            const password = document.getElementById("password").value;
+            const users = getRegisteredUsers();
+            const valid = (user === DEMO_USER && password === DEMO_PASSWORD) || users.some(a => a.user === user && a.password === password);
+            if (valid) {
+                loginPage.style.display = "none";
+                registerPage.style.display = "none";
+                portalPage.style.display = "block";
+                loginError.textContent = "";
+                window.scrollTo(0, 0);
+            } else {
+                loginError.textContent = "Invalid user or password.";
+            }
+        });
+    </script>
+</body>
+
+</html>
